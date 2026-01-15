@@ -1,0 +1,11 @@
+semantic-kernel
+azure-ai-projects
+azure-identity
+openai
+opentelemetry-api
+opentelemetry-sdk
+pydantic
+python-dotenv
+streamlit
+watchdog
+pyinstaller
