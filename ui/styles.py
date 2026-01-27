@@ -1,250 +1,240 @@
 def get_css():
     return """
 <style>
-    /* === NEXUS DESIGN SYSTEM === */
+    /* === NEXUS DESIGN SYSTEM 2.0 === */
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;800&display=swap');
+
     :root {
         --bg-app: #020617;       /* slate-950 */
-        --bg-panel: #0f172a;     /* slate-900 */
-        --border-main: #1e293b;  /* slate-800 */
-        --primary: #a855f7;      /* purple-500 */
-        --primary-dim: rgba(168, 85, 247, 0.2);
+        --bg-panel: rgba(15, 23, 42, 0.7);     /* slate-900 with opacity */
+        --border-main: rgba(148, 163, 184, 0.1);  /* slate-400 very subtle */
+        --primary: #8b5cf6;      /* violet-500 */
+        --primary-glow: rgba(139, 92, 246, 0.5);
+        --secondary: #06b6d4;    /* cyan-500 */
         --text-main: #f8fafc;    /* slate-50 */
         --text-muted: #94a3b8;   /* slate-400 */
         --success: #10b981;      /* emerald-500 */
-        --warning: #f59e0b;      /* amber-500 */
     }
 
-    /* Global Reset & Font */
+    /* Global Reset */
     .stApp {
         background-color: var(--bg-app);
         background-image: 
-            radial-gradient(circle at 10% 20%, rgba(88, 28, 135, 0.15) 0%, transparent 40%),
-            radial-gradient(circle at 90% 80%, rgba(15, 23, 42, 0.5) 0%, transparent 40%);
-        color: var(--text-main);
-        font-family: 'Inter', 'Segoe UI', 'Roboto', sans-serif;
+            radial-gradient(circle at 15% 50%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+            radial-gradient(circle at 85% 30%, rgba(6, 182, 212, 0.08) 0%, transparent 50%);
+        font-family: 'Inter', sans-serif;
+    }
+
+    .block-container {
+        padding-top: 1.5rem !important;
+        max-width: 1200px !important;
+    }
+
+    /* === HEADER STYLES === */
+    .header-container {
+        text-align: center;
+        margin-bottom: 3rem;
+        position: relative;
     }
     
-    /* Remove standard Streamlit padding for App-like feel */
-    .trbbox { display: none; }
-    .block-container {
-        padding-top: 1rem !important;
-        padding-bottom: 5rem !important;
-        padding-left: 2rem !important;
-        padding-right: 2rem !important;
-        max-width: 100% !important;
-    }
-
-    /* Sidebar Styling */
-    [data-testid="stSidebar"] {
-        background-color: #0B0F17;
-        border-right: 1px solid var(--border-main);
-    }
-    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] {
-        color: var(--text-muted);
-    }
-
-    /* Headers */
-    .scifi-header {
+    .scifi-title {
         font-family: 'Inter', sans-serif;
-        font-weight: 900;
-        font-size: 2.5rem;
-        background: linear-gradient(to right, #fff, #94a3b8);
+        font-weight: 800;
+        font-size: 3.5rem;
+        background: linear-gradient(to right, #fff 20%, #8b5cf6 50%, #06b6d4 80%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
-        text-align: left;
         letter-spacing: -0.05em;
-        margin-bottom: 0.5rem;
-        border: none;
-        text-shadow: none;
-    }
-    .scifi-sub {
-        text-align: left;
-        color: var(--text-muted);
-        font-size: 1rem;
-        font-weight: 500;
-        letter-spacing: 0.05em;
-        margin-bottom: 2rem;
-        text-transform: uppercase;
-    }
-
-    /* Cards (Agent Containers) */
-    .agent-card {
-        background-color: rgba(15, 23, 42, 0.6); /* slate-900/60 */
-        border: 1px solid var(--border-main);
-        border-radius: 1.5rem; /* Nexus Rounded Look */
-        padding: 1.5rem;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        backdrop-filter: blur(12px);
-        height: 520px;
-        position: relative;
-        overflow: hidden;
+        text-shadow: 0 0 30px rgba(139, 92, 246, 0.3);
+        margin: 0;
     }
     
-    .agent-card:hover {
-        border-color: rgba(168, 85, 247, 0.5); /* purple-500/50 */
-        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
-        transform: translateY(-2px);
+    .scifi-subtitle {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        margin-top: 0.5rem;
+        opacity: 0.8;
     }
 
-    /* Remove Old Role Borders */
-    .card-pm, .card-arch, .card-eng, .card-qa, .card-manager { border-top: 1px solid var(--border-main); }
+    /* === STEPPER COMPONENT (New Workflow Progress) === */
+    .stepper-wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 0 auto 3rem auto;
+        max-width: 900px;
+        position: relative;
+    }
 
-    /* Icons and Titles */
-    .role-header {
+    /* The connecting line background */
+    .stepper-line-bg {
+        position: absolute;
+        top: 24px;
+        left: 40px;
+        right: 40px;
+        height: 2px;
+        background: #1e293b;
+        z-index: 1;
+    }
+
+    /* The active connecting line */
+    .stepper-line-fill {
+        position: absolute;
+        top: 24px;
+        left: 40px;
+        height: 2px;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        z-index: 2;
+        transition: width 0.5s ease;
+    }
+
+    .step-item {
+        position: relative;
+        z-index: 5; /* Above lines */
         display: flex;
         flex-direction: column;
-        align-items: flex-start;
-        gap: 0.5rem;
-        margin-bottom: 1.5rem;
+        align-items: center;
+        gap: 0.8rem;
+        width: 120px;
     }
-    .role-icon {
-        background: var(--primary);
-        width: 32px; height: 32px;
-        border-radius: 8px;
+
+    .step-circle {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: #0f172a;
+        border: 2px solid #334155;
         display: flex;
         align-items: center;
         justify-content: center;
         font-size: 1.2rem;
-        box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3);
+        transition: all 0.3s ease;
     }
-    .role-title {
-        font-size: 1.1rem;
-        font-weight: 700;
-        color: white;
+    
+    .step-label {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        font-weight: 600;
+        transition: color 0.3s ease;
     }
 
-    /* Status Badges */
-    .status-badge {
-        padding: 0.25rem 0.75rem;
-        border-radius: 9999px;
+    /* Active Step State */
+    .step-item.active .step-circle {
+        border-color: var(--primary);
+        background: #0f172a;
+        box-shadow: 0 0 20px var(--primary-glow);
+        transform: scale(1.1);
+        color: white;
+    }
+    .step-item.active .step-label {
+        color: white;
+        text-shadow: 0 0 10px rgba(255,255,255,0.3);
+    }
+
+    /* Completed Step State */
+    .step-item.done .step-circle {
+        border-color: var(--success);
+        background: rgba(16, 185, 129, 0.1);
+        color: var(--success);
+    }
+    .step-item.done .step-label {
+        color: var(--success);
+    }
+
+    /* === MODERN TABS (Pills) === */
+    .tabs-container {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        padding: 0.5rem;
+        background: rgba(15, 23, 42, 0.6);
+        border-radius: 99px;
+        border: 1px solid var(--border-main);
+        backdrop-filter: blur(10px);
+        margin-bottom: 2rem;
+        width: fit-content;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .stButton button {
+        background: transparent !important;
+        border: 1px solid transparent !important;
+        color: var(--text-muted) !important;
+        border-radius: 99px !important;
+        padding: 0.5rem 1.5rem !important;
+        font-weight: 600 !important;
+        transition: all 0.3s ease !important;
+    }
+
+    .stButton button:hover {
+        color: white !important;
+        background: rgba(255,255,255,0.05) !important;
+    }
+
+    /* === AGENT CARD (Glassmorphism) === */
+    .agent-box {
+        background: rgba(30, 41, 59, 0.4);
+        border: 1px solid rgba(255,255,255,0.05);
+        border-radius: 24px;
+        padding: 2rem;
+        backdrop-filter: blur(20px);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+        margin-top: 1rem;
+    }
+
+    .agent-header-row {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding-bottom: 1.5rem;
+    }
+
+    .agent-avatar {
+        width: 64px;
+        height: 64px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        box-shadow: 0 10px 30px -10px var(--primary);
+    }
+    
+    .status-tag {
+        padding: 4px 12px;
+        border-radius: 99px;
         font-size: 0.75rem;
         font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.05em;
-        text-align: center;
-        width: auto;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
+        letter-spacing: 0.1em;
     }
-    .status-active { 
-        background: rgba(168, 85, 247, 0.1); 
-        color: var(--primary); 
-        border: 1px solid rgba(168, 85, 247, 0.2);
-        animation: pulse-purple 2s infinite; 
-    }
-    .status-waiting { 
-        background: rgba(148, 163, 184, 0.1); 
-        color: var(--text-muted); 
-        border: 1px solid rgba(148, 163, 184, 0.2); 
-    }
-    .status-done { 
-        background: rgba(16, 185, 129, 0.1); 
-        color: var(--success); 
-        border: 1px solid rgba(16, 185, 129, 0.2); 
-    }
+    .status-tag.active { background: rgba(139, 92, 246, 0.2); color: #a78bfa; border: 1px solid rgba(139, 92, 246, 0.3); }
+    .status-tag.done { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .status-tag.wait { background: rgba(148, 163, 184, 0.1); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.1); }
 
-    @keyframes pulse-purple {
-        0% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.4); }
-        70% { box-shadow: 0 0 0 6px rgba(168, 85, 247, 0); }
-        100% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0); }
-    }
-
-    /* Terminal Window */
-    .terminal-window {
-        background: #0f172a;
-        border: 1px solid var(--border-main);
-        border-radius: 1rem;
+    /* Controls Area */
+    .console-box {
+        background: #020617;
+        border: 1px solid #1e293b;
+        border-radius: 16px;
         padding: 1.5rem;
-        font-family: 'JetBrains Mono', 'Consolas', monospace;
-        color: var(--text-muted);
-        box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.05);
-    }
-    .log-timestamp { opacity: 0.5; font-size: 0.8em; margin-right: 0.5rem; }
-    
-    /* Buttons */
-    .stButton > button {
-        background-color: var(--bg-panel);
-        color: var(--text-main);
-        border: 1px solid var(--border-main);
-        border-radius: 0.75rem;
-        font-weight: 600;
-        transition: all 0.2s;
-    }
-    .stButton > button:hover {
-        border-color: var(--primary);
-        color: var(--primary);
-        background-color: rgba(15, 23, 42, 0.8);
-    }
-    
-    /* Primary Action Button Override */
-    button[kind="primary"] {
-        background: var(--primary) !important;
-        color: white !important;
-        border: none !important;
-        box-shadow: 0 4px 12px rgba(168, 85, 247, 0.4);
-    }
-    button[kind="primary"]:hover {
-        opacity: 0.9;
-        transform: translateY(-1px);
+        font-family: 'JetBrains Mono', monospace;
+        color: #94a3b8;
+        font-size: 0.85rem;
     }
 
-    /* Input Fields */
-    .stTextInput > div > div > input {
-        background-color: rgba(15, 23, 42, 0.5);
-        border: 1px solid var(--border-main);
-        border-radius: 0.75rem;
-        color: white;
-        padding: 1rem;
-    }
-    .stTextInput > div > div > input:focus {
-        border-color: var(--primary);
-        box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.2);
-    }
+    /* Hide default Streamlit elements */
+    [data-testid="stToolbar"] { visibility: hidden; }
+    footer { visibility: hidden; }
     
-    /* Config Container */
-    .config-container {
-        background: var(--bg-panel);
-        border: 1px solid var(--border-main);
-        border-radius: 1.5rem;
-        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
-    }
-    
-    /* Particles */
-    .particles {
-        position: fixed;
-        top: 0; left: 0; width: 100%; height: 100%;
-        z-index: -1;
-        overflow: hidden;
-        pointer-events: none;
-    }
-    .particle {
-        position: absolute;
-        width: 2px; height: 2px;
-        background: white;
-        border-radius: 50%;
-        opacity: 0;
-        animation: float 10s infinite;
-    }
-    @keyframes float {
-        0% { transform: translateY(0) translateX(0); opacity: 0; }
-        10% { opacity: 1; }
-        90% { opacity: 1; }
-        100% { transform: translateY(-100px) translateX(20px); opacity: 0; }
-    }
-
 </style>
 """
 
 def get_particles_html():
-    return """
-<div class="particles">
-    <div class="particle" style="left: 10%; top: 90%; animation-duration: 7s; animation-delay: 0s;"></div>
-    <div class="particle" style="left: 30%; top: 80%; animation-duration: 9s; animation-delay: 2s;"></div>
-    <div class="particle" style="left: 70%; top: 95%; animation-duration: 11s; animation-delay: 1s;"></div>
-    <div class="particle" style="left: 50%; top: 85%; animation-duration: 8s; animation-delay: 4s;"></div>
-    <div class="particle" style="left: 20%; top: 60%; animation-duration: 12s; animation-delay: 1s;"></div>
-    <div class="particle" style="left: 80%; top: 70%; animation-duration: 6s; animation-delay: 3s;"></div>
-</div>
-"""
+    return ""

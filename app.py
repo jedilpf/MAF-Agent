@@ -39,6 +39,8 @@ if "agent_configs" not in st.session_state:
     st.session_state.agent_configs = {}
 if "auto_run" not in st.session_state:
     st.session_state.auto_run = False
+if "active_tab" not in st.session_state:
+    st.session_state.active_tab = "ProductManager"
 
 # --- 渲染侧边栏 ---
 ui.sidebar.render_sidebar()
